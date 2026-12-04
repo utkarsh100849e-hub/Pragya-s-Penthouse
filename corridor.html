@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Interactive Living Room</title>
+<title>Interactive Corridor</title>
 <style>
 body {
   margin: 0;
@@ -18,59 +18,52 @@ body {
 .container {
   position: relative;
   display: inline-block;
-  max-width: 100%;
 }
 
 /* the main image */
 .xx {
   display: block;
+  object-fit: contain;
   max-width: 100%;
   height: auto;
 }
 
 /* hotspot buttons */
+
 .hotspot {
   position: absolute;
   cursor: pointer;
-  background: transparent;   /* fully invisible */
-  border: none;              /* no border */
+  background: transparent; /* fully invisible */
+  border: none;
 }
 </style>
 </head>
 <body>
 
 <div class="container">
-  <img class="xx" src="hallway_converted.jpg" alt="Hallway with doors">
+  <img class="xx" src="Images/corridor1.png" alt="Corridor">
 
-  <!-- Game Room (left door) -->
-  <div id="game" class="hotspot" data-link="gameroom.html"
-       style="left: 3.8%; top: 9.3%; width: 16.5%; height: 90.7%;
-              clip-path: polygon(0 0, 100% 14.4%, 100% 83.4%, 0 100%);"></div>
+  <!-- Five hotspots -->
+<a href="gameroom.html">
+  <div id="spot1" class="hotspot" style="top: 85px; left: 90px; width: 230px; height: 800px;"></div>
+</a>
 
-  <!-- Music Room -->
-  <div id="music" class="hotspot" data-link="musicroom.html"
-       style="left: 32.1%; top: 29.6%; width: 16.2%; height: 42.8%;"></div>
+<a href="security.html">
+  <div id="spot2" class="hotspot" style="top: 230px; left: 390px; width: 130px; height: 550px;"></div>
+</a>
 
-  <!-- Reading Room -> letter -->
-  <div id="reading" class="hotspot" data-link="letter.html"
-       style="left: 52%; top: 29.6%; width: 15.8%; height: 42.8%;"></div>
+<a href="wordlewall.html">
+  <div id="spot3" class="hotspot" style="top: 300px; left: 585px; width: 160px; height: 430px;"></div>
+</a>
 
-  <!-- Puzzle Room -> wordle wall -->
-  <div id="puzzle" class="hotspot" data-link="wordlewall.html"
-       style="left: 80.2%; top: 11%; width: 14.2%; height: 88.6%;
-              clip-path: polygon(0 13.2%, 100% 0, 100% 100%, 0 82.8%);"></div>
+<a href="musicroom.html">
+  <div id="spot4" class="hotspot" style="top: 300px; left: 810px; width: 170px; height: 430px;"></div>
+</a>
+
+<a href="painting.html">
+  <div id="spot5" class="hotspot" style="top: 150px; left: 1210px; width: 230px; height: 750px;"></div>
+</a>
 </div>
-
-<script>
-document.querySelectorAll('.hotspot').forEach(hotspot => {
-  hotspot.addEventListener('click', () => {
-    const link = hotspot.getAttribute('data-link');
-    if (link) {
-      window.location.href = link; // navigate to link
-    }
-  });
-});
-</script>
 
 </body>
 </html>
