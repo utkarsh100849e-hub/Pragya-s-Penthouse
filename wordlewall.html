@@ -153,6 +153,21 @@
   .block.open {
     z-index: 9999;
   }
+
+  /* Play again button */
+  .reset-btn {
+    position: fixed;
+    right: 16px;
+    bottom: 16px;
+    z-index: 10001;
+    padding: 10px 18px;
+    font: 700 1rem system-ui, sans-serif;
+    color: #fff;
+    background: var(--brown);
+    border: 2px solid var(--brown-dark);
+    border-radius: 10px;
+    cursor: pointer;
+  }
 </style>
 </head>
 <body>
@@ -160,6 +175,8 @@
     <div class="center"><img src="gamecards/pic11.jpg" alt="Center" id="centerPic"></div>
     <!-- blocks will be injected here -->
   </div>
+
+  <button class="reset-btn" id="resetBtn" type="button">↻ Play again</button>
 
 <script>
 (function(){
@@ -508,7 +525,8 @@
     /* focusing inside grid triggers mobile keyboard through hidden input */
     gridEl.addEventListener("click", ()=>{ input.focus(); });
   });
-    document.getElementById("centerPic").addEventListener("click", ()=>{
+
+  document.getElementById("centerPic").addEventListener("click", ()=>{
     document.querySelectorAll(".block").forEach(block=>{
       const answer = (block.dataset.answer||"").toUpperCase().trim();
       if(answer && !block.classList.contains("revealed")){
@@ -520,6 +538,14 @@
       }
     });
     activeBlock = null;
+  });
+
+  /* Play again: clear progress and rebuild the wall */
+  document.getElementById("resetBtn").addEventListener("click", ()=>{
+    if(confirm("Start over? Your solved words will be cleared.")){
+      localStorage.removeItem("solvedWords");
+      location.reload();
+    }
   });
 })();
 </script>
