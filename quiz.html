@@ -11,43 +11,35 @@
         background: linear-gradient(135deg, #40e0d0, #afeeee); /* turquoise gradient */
         font-family: Arial, sans-serif;
     }
-.scroll-text-container {
-    position: absolute;
-    top: 22%;     /* push down from the top of scroll */
-    left: 16%;    /* push in from left edge */
-    right: 15%;   /* push in from right edge */
-    bottom: 20%;  /* stop before bottom of scroll */
 
-    background: rgba(0,0,0,0); /* temporary dark background to adjust */
-    color: #3b2f2f;
-    padding: 10px;
-    text-align: center;
-    overflow-y: auto; /* adds a scrollbar if text is too long */
-    border-radius: 8px;
-}
-.scroll-text-container.transparent {
-    background: transparent;
-}
-
-/* When area is positioned correctly, make background invisible */
-.scroll-text-container.transparent {
-    background: transparent;
-}
+    .scroll-text-container {
+        position: absolute;
+        top: 22%;
+        left: 16%;
+        right: 15%;
+        bottom: 20%;
+        background: transparent;
+        color: #3b2f2f;
+        padding: 10px;
+        text-align: center;
+        overflow-y: auto;
+        border-radius: 8px;
+    }
 
     /* Scroll container */
     .scroll-slot {
         position: relative;
         width: 100%;
-        max-width: 700px; /* increased from 600px */
-        margin: 20px auto; /* reduced top margin */
+        max-width: 700px;
+        margin: 20px auto;
     }
 
     .scroll-img {
-        width: 110%;  /* make slightly wider */
+        width: 110%;
         height: auto;
-        transform: scale(1.1); /* taller & wider proportionally */
+        transform: scale(1.1);
         display: block;
-        margin: 0 auto; /* center horizontally */
+        margin: 0 auto;
     }
 
     /* Scroll content area */
@@ -68,28 +60,28 @@
         font-weight: bold;
         font-size: 1.5rem;
         line-height: 1.4;
-        color: #3b2f2f; /* deep brown */
+        color: #3b2f2f;
         word-wrap: break-word;
-        margin-top: 40px; /* leave top scroll visible */
+        margin-top: 40px;
         padding: 0 10px;
         text-align: center;
     }
 
     /* Input box styled as slot */
     .input-box input {
-        background-color: #90ee90; /* light green */
+        background-color: #90ee90;
         border: none;
         padding: 8px 16px;
         font-size: 16px;
         width: 80%;
         margin-top: 10px;
-        border-radius: 25px; /* slot shape */
+        border-radius: 25px;
         outline: none;
         transition: background-color 0.2s ease;
     }
 
     .input-box input:focus {
-        background-color: #7ed87e; /* darker green on focus */
+        background-color: #7ed87e;
     }
 
     /* Option buttons styled as slot */
@@ -103,11 +95,11 @@
     .option4 button,
     .next-button button,
     .skip-button button {
-        background-color: #90ee90; /* light green */
+        background-color: #90ee90;
         border: none;
         padding: 10px 20px;
         font-size: 16px;
-        border-radius: 25px; /* slot shape */
+        border-radius: 25px;
         cursor: pointer;
         transition: background-color 0.2s ease, transform 0.1s ease;
     }
@@ -118,7 +110,7 @@
     .option4 button:hover,
     .next-button button:hover,
     .skip-button button:hover {
-        background-color: #7ed87e; /* darker green on hover */
+        background-color: #7ed87e;
         transform: scale(1.05);
     }
 
@@ -133,114 +125,6 @@
         margin-top: 20px;
     }
 </style>
-<style>
-    body {
-        margin: 0;
-        padding: 0;
-        background: linear-gradient(135deg, #40e0d0, #afeeee); /* turquoise gradient */
-        font-family: Arial, sans-serif;
-    }
-
-    /* Scroll container */
-    .scroll-slot {
-        position: relative;
-        width: 100%;
-        max-width: 700px; /* increased from 600px */
-        margin: 20px auto; /* reduced top margin */
-    }
-
-    .scroll-img {
-        width: 110%;  /* make slightly wider */
-        height: auto;
-        transform: scale(1.1); /* taller & wider proportionally */
-        display: block;
-        margin: 0 auto; /* center horizontally */
-    }
-
-    /* Scroll content area */
-    .scroll-content {
-        position: absolute;
-        top: 20%;
-        left: 10%;
-        right: 10%;
-        text-align: center;
-        font-size: 18px;
-        line-height: 1.4;
-        color: #000;
-    }
-
-    /* Question styling */
-    .question {
-        font-family: 'Georgia', serif;
-        font-weight: bold;
-        font-size: 1.5rem;
-        line-height: 1.4;
-        color: #3b2f2f; /* deep brown */
-        word-wrap: break-word;
-        margin-top: 40px; /* leave top scroll visible */
-        padding: 0 10px;
-        text-align: center;
-    }
-
-    /* Input box styled as slot */
-    .input-box input {
-        background-color: #90ee90; /* light green */
-        border: none;
-        padding: 8px 16px;
-        font-size: 16px;
-        width: 80%;
-        margin-top: 10px;
-        border-radius: 25px; /* slot shape */
-        outline: none;
-        transition: background-color 0.2s ease;
-    }
-
-    .input-box input:focus {
-        background-color: #7ed87e; /* darker green on focus */
-    }
-
-    /* Option buttons styled as slot */
-    .option1, .option2, .option3, .option4 {
-        margin: 8px 0;
-    }
-
-    .option1 button,
-    .option2 button,
-    .option3 button,
-    .option4 button,
-    .next-button button,
-    .skip-button button {
-        background-color: #90ee90; /* light green */
-        border: none;
-        padding: 10px 20px;
-        font-size: 16px;
-        border-radius: 25px; /* slot shape */
-        cursor: pointer;
-        transition: background-color 0.2s ease, transform 0.1s ease;
-    }
-
-    .option1 button:hover,
-    .option2 button:hover,
-    .option3 button:hover,
-    .option4 button:hover,
-    .next-button button:hover,
-    .skip-button button:hover {
-        background-color: #7ed87e; /* darker green on hover */
-        transform: scale(1.05);
-    }
-
-    /* Statement text */
-    .Statement {
-        margin-top: 20px;
-        font-style: italic;
-    }
-
-    /* Next button container */
-    .next-button {
-        margin-top: 20px;
-    }
-</style>
-
 </head>
 <body>
 
@@ -262,7 +146,7 @@
 </div>
 
 <script>
-  
+
 let questions = [
   { type: "input", question: "What is your name?", options: [], answer: "", onCorrect: "", onWrong: "", statement: "" },
   { type: "input", question: "Where is this penthouse located?", options: [], answer: "", onCorrect: "", onWrong: "", statement: "" },
@@ -273,7 +157,7 @@ let questions = [
   { type: "input", question: "What line of MKPJ do you remember the most?", options: [], answer: "", onCorrect: "", onWrong: "", statement: "" },
   { type: "input", question: "Utkarsh isn’t Utkarsh without______?", options: [], answer: "", onCorrect: "", onWrong: "", statement: "" },
   { type: "input", question: "Bade papa used to call you _____ when you were chotuuu.", options: [], answer: "", onCorrect: "", onWrong: "", statement: "" },
-  { type: "mcq", question: "Give an approximate estimate of how many calls we had made last year.", options: ["484", "538", "576", "616"], answer: "", onCorrect: "", onWrong: "", statement: "" },
+  { type: "mcq", question: "Give an approximate estimate of how many calls we had made last year.", options: ["484", "533", "576", "616"], answer: "", onCorrect: "", onWrong: "", statement: "" },
   { type: "statement", question: "This isn’t a question, it’s just a reminder that you are lovely sweetu.", options: [], answer: "", onCorrect: "", onWrong: "", statement: "" },
   { type: "input", question: "How jealous do you get when I am with other people without you?", options: [], answer: "", onCorrect: "", onWrong: "", statement: "" },
   { type: "input", question: "Who is your favourite footballer?", options: [], answer: "", onCorrect: "", onWrong: "", statement: "" },
@@ -365,14 +249,13 @@ function function1(questionObj, index) {
     } else if (index === 15) {
       enableEnterCheck([{ answer: "0x0x0", message: "dayummm woah woah woah" }]);
     } else if (index === 16) {
-      enableEnterCheck([{ answer: "0x0x0", message: "I smile thiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiis wide while talking to youuu" }]);
+      enableEnterCheck([{ answer: "0x0x0", message: "I smile thiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiis wide while talking to youuu" }]);
     } else if (index === 17) {
       enableEnterCheck(
         [
           { answer: "worthless", message: "Yeahh you can be worth the universe and still be worthless hehehe" },
           { answer: "0x12", message: "Ohh no you forgot that ahhhh." }
         ]
-       
       );
     } else if (index === 18) {
       enableEnterCheck([
@@ -403,7 +286,7 @@ function function1(questionObj, index) {
       ], true); // any choice advances
     } else if (index === 9) {
       // show numbers as buttons (NOT football teams)
-      createOptionButtons(['484','538','576','616']);
+      createOptionButtons(['484','533','576','616']);
       enableMCQCheck([
         { text: "484", message: "Ohhh noo go check the new year msg that I had written for you" },
         { text: "533", message: "Yesss the 533 calls made you my most talked to person of the yearrr", correct: true },
@@ -416,7 +299,6 @@ function function1(questionObj, index) {
   }
 }
 
-        
 function displayQuestion(q) {
     const questionElement = document.querySelector(".question");
     questionElement.textContent = q.question;
@@ -431,7 +313,7 @@ function displayInputBox() {
 }
 function checkInputAnswer(correctAnswer) {
     const inputElement = document.querySelector(".input-box input");
-    if (!inputElement) return false; 
+    if (!inputElement) return false;
     const userAnswer = inputElement.value.trim().toLowerCase();
     const answer = correctAnswer.trim().toLowerCase();
     return userAnswer === answer;
@@ -584,10 +466,6 @@ function enableMCQCheck(optionsWithMessages, allowAny = false) {
   }
 }
 
-
-
-
-
 function nextQuestion() {
   // Clear all UI elements first
   document.querySelector(".next-button").innerHTML = "";
@@ -603,13 +481,7 @@ function nextQuestion() {
   // Check if quiz is finished
   if (currentIndex >= questions.length) {
     // Create final ENTER button
-     document.querySelector(".next-button").innerHTML = "";
-    document.querySelector(".question").innerHTML = "";
-    document.querySelector(".input-box").innerHTML = "";
-    for (let i = 1; i <= 4; i++) {
-        document.querySelector(`.option${i}`).innerHTML = "";
-    }
-     const statementContainer = document.querySelector(".Statement");
+    const statementContainer = document.querySelector(".Statement");
     statementContainer.innerHTML = "<p>🎉 You’ve completed all the questions! 🎉\n Now IK you are the real Pragya,enjoy your new penthouse</p>";
     const endContainer = document.querySelector(".next-button");
     const enterBtn = document.createElement("button");
@@ -638,7 +510,6 @@ function nextQuestion() {
   function1(questions[currentIndex], currentIndex);
 }
 
-
 function loadProgress() {
     const savedIndex = localStorage.getItem("quizCurrentIndex");
     if (savedIndex !== null) {
@@ -650,7 +521,6 @@ function loadProgress() {
 loadProgress();
 iterateQuestions();
 
-
 </script>
 </body>
-</html>                        
+</html>
